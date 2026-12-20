@@ -16,5 +16,10 @@ fn main() {
     let bad = language_bleu::score_translation(empty[..], r[..]);
     assert(!bad.ok && bad.rc == 1);
     assert(language_bleu::bleu_diagnostic(bad.rc) == "candidate and reference must have length in 1..32");
+
+    let short_c = [1];
+    let sb = language_bleu::score_translation(short_c[..], r[..]);
+    assert(sb.ok && sb.bp < 1.0 && sb.bleu < 1.0);
+    assert(language_bleu::bleu_diagnostic(0) == "ok");
     print("E2E OK");
 }
