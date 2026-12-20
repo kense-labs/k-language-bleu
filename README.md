@@ -1,6 +1,6 @@
 # k-language-bleu
 
-K1756 · 翻译质量指标 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1756 · 翻译质量指标 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 带截断 1-gram 精度与短句惩罚因子（Brevity Penalty）的 BLEU-1 翻译质量评测器，保证得分 ∈ [0, 1]。
 
@@ -11,7 +11,7 @@ K1756 · 翻译质量指标 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import language_bleu;`：
 
 ```sh
-k add kense-labs/k-language-bleu --version "^0.1.0"
+k add kense-labs/k-language-bleu --version "^0.1.1"
 k lock
 k audit
 ```
