@@ -1,0 +1,8 @@
+{
+  "scope": "带截断 1-gram 精度与短句惩罚因子（Brevity Penalty）的 BLEU-1 翻译质量评测器，保证得分 ∈ [0, 1]。",
+  "domain": "候选译文与参考译文长度、重合词数与完全匹配共 24 组状态。",
+  "mutant": [
+    "    if cand.len < 1 || ref_toks.len < 1 || cand.len > 32 || ref_toks.len > 32 {",
+    "    if cand.len < 1 || ref_toks.len < 1 || cand.len >= 32 || ref_toks.len > 32 {"
+  ]
+}
