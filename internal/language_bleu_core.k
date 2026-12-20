@@ -1,4 +1,4 @@
-namespace core;
+namespace language_bleu_core;
 
 import std;
 import math;

@@ -2,7 +2,7 @@ namespace language_bleu;
 
 import std;
 import math;
-import .internal.core;
+import .internal.language_bleu_core;
 
 struct BleuScore {
     ok:           bool = false,
@@ -34,6 +34,6 @@ fn score_translation(cand: const i64[:], ref_toks: const i64[:]) -> BleuScore {
         }
     }
     let prec = (hits * 1.0) / (cand.len * 1.0);
-    let bp = core::brevity_penalty(cand.len, ref_toks.len);
+    let bp = language_bleu_core::brevity_penalty(cand.len, ref_toks.len);
     return BleuScore { ok: true, rc: 0, clipped_hits: hits, precision: prec, bp: bp, bleu: bp * prec };
 }
