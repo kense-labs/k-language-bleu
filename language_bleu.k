@@ -13,12 +13,12 @@ struct BleuScore {
     bleu:         f64  = 0.0,
 }
 
-fn bleu_diagnostic(rc: i64) -> const u8[:] {
+inline fn bleu_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "candidate and reference must have length in 1..32";
 }
 
-fn score_translation(cand: const i64[:], ref_toks: const i64[:]) -> BleuScore {
+inline fn score_translation(cand: const i64[:], ref_toks: const i64[:]) -> BleuScore {
     if cand.len < 1 || ref_toks.len < 1 || cand.len > 32 || ref_toks.len > 32 {
         return BleuScore { ok: false, rc: 1, .. };
     }
